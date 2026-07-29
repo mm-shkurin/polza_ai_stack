@@ -10,15 +10,23 @@
     "db:queries": "docker compose exec -T postgres psql -U polza -d polza < db/queries.sql",
     "load:companies": "tsx scripts/load-companies.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
-    "pg": "^8.16.3"
+    "next": "^16.2.12",
+    "pg": "^8.16.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@types/node": "^24.7.0",
     "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"

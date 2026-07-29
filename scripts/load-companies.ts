@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Task 1 loader: reads data/data_pack/page_*.json and loads companies into PostgreSQL.
  *
  * Deduplication happens twice:
@@ -10,8 +10,8 @@
  */
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { normalizeCompany, type Company } from '../src/lib/company.ts';
-import { closePool, getPool } from '../src/lib/db.ts';
+import { normalizeCompany, type Company } from '../src/lib/company';
+import { closePool, getPool } from '../src/lib/db';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data/data_pack');
 const BATCH_SIZE = 200;

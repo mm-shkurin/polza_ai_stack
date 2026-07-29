@@ -36,3 +36,7 @@ bash.exe.stackdump
 
 # Original archive (extracted into data/data_pack)
 data_pack.zip
+
+# Next.js
+.next/
+next-env.d.ts
