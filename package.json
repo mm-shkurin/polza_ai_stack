@@ -1,0 +1,26 @@
+{
+  "name": "polza-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:schema": "docker compose exec -T postgres psql -U polza -d polza -f /docker-entrypoint-initdb.d/01-schema.sql",
+    "db:queries": "docker compose exec -T postgres psql -U polza -d polza < db/queries.sql",
+    "load:companies": "tsx scripts/load-companies.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "@types/pg": "^8.15.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
