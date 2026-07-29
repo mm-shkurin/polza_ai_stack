@@ -25,6 +25,22 @@ CREATE TABLE IF NOT EXISTS companies (
 -- Second deduplication level: same name + city + address, regardless of external id.
 CREATE UNIQUE INDEX IF NOT EXISTS companies_dedup_key_uniq ON companies (dedup_key);
 
+-- Staging table for review.csv (task 3). Every column stays TEXT on purpose:
+-- the point is to inspect the file as delivered, not to let the database reject rows silently.
+CREATE TABLE IF NOT EXISTS review_import (
+    row_number    integer PRIMARY KEY,   -- line number in the CSV, header excluded
+    id            text,
+    name          text,
+    category      text,
+    city          text,
+    address       text,
+    rating        text,
+    reviews_count text,
+    site          text,
+    phone         text,
+    loaded_at     timestamptz NOT NULL DEFAULT now()
+);
+
 -- Query paths used by queries.sql and the /companies page.
 CREATE INDEX IF NOT EXISTS companies_city_idx     ON companies (city);
 CREATE INDEX IF NOT EXISTS companies_category_idx ON companies (category);
