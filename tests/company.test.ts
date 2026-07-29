@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dedupToken, normalizeCompany, normalizePhone, normalizeSite } from '../src/lib/company.ts';
+import { dedupToken, normalizeCompany, normalizePhone, normalizeSite } from '../src/lib/company';
 
 const valid = {
   id: 'c_000001',
