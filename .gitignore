@@ -33,3 +33,6 @@ Desktop.ini
 *.log
 bash.exe.stackdump
 /.claude/projects/
+
+# Original archive (extracted into data/data_pack)
+data_pack.zip
