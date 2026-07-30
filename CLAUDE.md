@@ -43,3 +43,29 @@ The always-on rules (`.claude/rules/*.md`) hold only the high-level map, invaria
 ## Interaction Rules
 
 - **Never block longer than 30 seconds.** No `sleep 60`, no `TaskOutput` with 5-minute timeouts. Use `run_in_background: true` for long commands, then poll with short separate calls (≤30s each) so the user sees progress between each check.
+
+## Git Workflow (GitHub Flow)
+
+Branches:
+
+| Branch | Role |
+|--------|------|
+| `main` | Release. Only merges from `dev`. Never commit directly. |
+| `dev` | Integration. Only merges from `features/*`. Never commit directly. |
+| `features/<slug>` | One task/story. Branched from the current `dev`. |
+
+Rules:
+
+1. Before starting a task: `git checkout dev && git pull && git checkout -b features/<slug>`.
+2. Commit and push only to the feature branch.
+3. When the task is done: open a PR `features/<slug>` -> `dev`, then merge.
+4. `dev` -> `main` only for a release.
+5. Never rebase or force-push shared branches (`main`, `dev`).
+
+Commit messages (Conventional Commits):
+
+`<type>(<scope>): <subject in imperative mood, lowercase, no trailing period>`
+
+Types: `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `chore`, `perf`, `style`, `ci`, `revert`.
+
+Examples: `feat(auth): add email confirmation endpoint`, `test(usecase): add failing test for expired token`, `fix(storage): handle null user id`.
