@@ -7,14 +7,15 @@
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:schema": "docker compose exec -T postgres psql -U polza -d polza -f /docker-entrypoint-initdb.d/01-schema.sql",
-    "db:queries": "docker compose exec -T postgres psql -U polza -d polza < db/queries.sql",
+    "db:queries": "docker compose exec -T postgres psql -U polza -d polza -f /db/queries.sql",
     "load:companies": "tsx scripts/load-companies.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "load:reviews": "tsx scripts/load-reviews.ts"
+    "load:reviews": "tsx scripts/load-reviews.ts",
+    "db:anomalies": "docker compose exec -T postgres psql -U polza -d polza -f /db/anomalies.sql"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
